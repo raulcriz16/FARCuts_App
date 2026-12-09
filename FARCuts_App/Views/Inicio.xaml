@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="FARCuts_App.Views.Inicio"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Inicio"
+    BackgroundColor="#101010">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="22" Spacing="22">
+
+            <!-- Encabezado -->
+            <VerticalStackLayout Spacing="7">
+
+                <Label Text="BIENVENIDO A"
+                       FontSize="12"
+                       CharacterSpacing="4"
+                       TextColor="#B99A45"
+                       HorizontalOptions="Center"/>
+
+                <Label Text="FAR CUTS"
+                       FontSize="36"
+                       FontAttributes="Bold"
+                       CharacterSpacing="3"
+                       TextColor="#E4C46A"
+                       HorizontalOptions="Center"/>
+
+                <BoxView HeightRequest="2"
+                         WidthRequest="60"
+                         Color="#D4AF37"
+                         HorizontalOptions="Center"/>
+
+                <Label Text="Tu estilo comienza aquí"
+                       FontSize="15"
+                       TextColor="#AAAAAA"
+                       HorizontalOptions="Center"/>
+
+            </VerticalStackLayout>
+
+            <!-- Bienvenida -->
+            <Border BackgroundColor="#211D14"
+                    Padding="20"
+                    Stroke="#B99A45"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 15">
+
+                <VerticalStackLayout Spacing="13">
+
+                    <!-- Imagen y título -->
+                    <Grid ColumnDefinitions="45,*"
+                          ColumnSpacing="12">
+
+                        <Image Grid.Column="0"
+                               Source="logo_barber.png"
+                               WidthRequest="45"
+                               HeightRequest="45"
+                               Aspect="AspectFit"
+                               VerticalOptions="Center"/>
+
+                        <Label Grid.Column="1"
+                               Text="BIENVENIDO A FAR CUTS"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               CharacterSpacing="0.5"
+                               TextColor="#D4AF37"
+                               VerticalOptions="Center"/>
+
+                    </Grid>
+
+                    <BoxView HeightRequest="1"
+                             Color="#514326"/>
+
+                    <Label Text="{Binding Promocion}"
+                           FontSize="16"
+                           TextColor="#F1E7CE"/>
+
+                    <Label Text="Reserva tu próximo corte de forma sencilla."
+                           FontSize="13"
+                           TextColor="#AAA18F"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <!-- Servicios -->
+            <VerticalStackLayout Spacing="7">
+
+                <Label Text="NUESTROS SERVICIOS"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       CharacterSpacing="1"
+                       TextColor="#D4AF37"/>
+
+                <Label Text="Encuentra el estilo que va contigo."
+                       FontSize="13"
+                       TextColor="#888888"/>
+
+                <BoxView HeightRequest="1"
+                         Color="#514326"
+                         Margin="0,5,0,5"/>
+
+            </VerticalStackLayout>
+
+            <!-- Lista de servicios -->
+            <CollectionView ItemsSource="{Binding Servicios}"
+                            SelectionMode="None">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+
+                        <Border BackgroundColor="#1D1D1D"
+                                Stroke="#393226"
+                                StrokeThickness="1"
+                                Padding="17"
+                                Margin="0,5"
+                                StrokeShape="RoundRectangle 13">
+
+                            <VerticalStackLayout Spacing="10">
+
+                                <Label Text="{Binding Nombre}"
+                                       FontSize="20"
+                                       FontAttributes="Bold"
+                                       CharacterSpacing="0.5"
+                                       TextColor="#E4C46A"/>
+
+                                <Label Text="{Binding Descripcion}"
+                                       FontSize="14"
+                                       TextColor="#AAAAAA"/>
+
+                                <BoxView HeightRequest="1"
+                                         Color="#393226"/>
+
+                                <Grid ColumnDefinitions="*,Auto"
+                                      RowDefinitions="Auto,Auto"
+                                      RowSpacing="8">
+
+                                    <Label Grid.Row="0"
+                                           Grid.Column="0"
+                                           Text="{Binding Precio, StringFormat='Precio: {0:C2}'}"
+                                           FontSize="17"
+                                           FontAttributes="Bold"
+                                           TextColor="#F1D58A"/>
+
+                                    <Label Grid.Row="1"
+                                           Grid.Column="0"
+                                           Text="{Binding Duracion, StringFormat='Duración: {0} minutos'}"
+                                           FontSize="12"
+                                           TextColor="#999999"/>
+
+                                    <Label Grid.Row="0"
+                                           Grid.RowSpan="2"
+                                           Grid.Column="1"
+                                           Text="✦"
+                                           FontSize="24"
+                                           TextColor="#D4AF37"
+                                           VerticalOptions="Center"/>
+
+                                </Grid>
+
+                            </VerticalStackLayout>
+
+                        </Border>
+
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+            <!-- Pie de pantalla -->
+            <VerticalStackLayout Spacing="9"
+                                 Padding="0,10,0,15">
+
+                <BoxView HeightRequest="1"
+                         Color="#514326"
+                         WidthRequest="100"
+                         HorizontalOptions="Center"/>
+
+                <Label Text="✦"
+                       FontSize="22"
+                       TextColor="#D4AF37"
+                       HorizontalOptions="Center"/>
+
+                <Label Text="¡Gracias por elegir FAR Cuts!"
+                       HorizontalOptions="Center"
+                       TextColor="#D4AF37"
+                       FontSize="14"
+                       FontAttributes="Bold"/>
+
+                <Label Text="ESTILO · PRECISIÓN · DISTINCIÓN"
+                       HorizontalOptions="Center"
+                       TextColor="#777777"
+                       FontSize="10"
+                       CharacterSpacing="2"/>
+
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

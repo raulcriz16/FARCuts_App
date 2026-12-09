@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="FARCuts_App.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    FlyoutBehavior="Disabled"
+    Shell.BackgroundColor="#151515"
+    Shell.ForegroundColor="#D4AF37"
+    Shell.TitleColor="#D4AF37"
+    Shell.TabBarBackgroundColor="#151515"
+    Shell.TabBarForegroundColor="#D4AF37"
+    Shell.TabBarTitleColor="#D4AF37"
+    Shell.TabBarUnselectedColor="#AAAAAA">
+
+</Shell>

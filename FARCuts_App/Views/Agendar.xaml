@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="FARCuts_App.Views.Agendar"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Agendar"
+    BackgroundColor="#101010">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="22" Spacing="20">
+
+            <!-- Título -->
+            <VerticalStackLayout Spacing="6">
+                <Label Text="RESERVA TU EXPERIENCIA"
+                       FontSize="12"
+                       CharacterSpacing="3"
+                       TextColor="#B99A45"
+                       HorizontalOptions="Center"/>
+
+                <Label Text="AGENDAR CITA"
+                       FontSize="30"
+                       FontAttributes="Bold"
+                       CharacterSpacing="1.5"
+                       TextColor="#E4C46A"
+                       HorizontalOptions="Center"/>
+
+                <BoxView HeightRequest="2"
+                         WidthRequest="55"
+                         Color="#D4AF37"
+                         HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+            <!-- Servicio -->
+            <VerticalStackLayout Spacing="9">
+                <Label Text="01  |  SERVICIO"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       CharacterSpacing="1"
+                       TextColor="#D4AF37"/>
+
+                <Border BackgroundColor="#1D1D1D"
+                        Stroke="#393226"
+                        StrokeThickness="1"
+                        Padding="12"
+                        StrokeShape="RoundRectangle 12">
+
+                    <Picker Title="Seleccionar servicio"
+                            TitleColor="#888888"
+                            TextColor="#F1F1F1"
+                            ItemsSource="{Binding Servicios}"
+                            ItemDisplayBinding="{Binding Nombre}"
+                            SelectedItem="{Binding ServicioSeleccionado}"
+                            BackgroundColor="Transparent"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Barbero -->
+            <VerticalStackLayout Spacing="9">
+                <Label Text="02  |  BARBERO"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       CharacterSpacing="1"
+                       TextColor="#D4AF37"/>
+
+                <Border BackgroundColor="#1D1D1D"
+                        Stroke="#393226"
+                        StrokeThickness="1"
+                        Padding="12"
+                        StrokeShape="RoundRectangle 12">
+
+                    <Picker Title="Seleccionar barbero"
+                            TitleColor="#888888"
+                            TextColor="#F1F1F1"
+                            ItemsSource="{Binding Barberos}"
+                            ItemDisplayBinding="{Binding Nombre}"
+                            SelectedItem="{Binding BarberoSeleccionado}"
+                            BackgroundColor="Transparent"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Fecha -->
+            <VerticalStackLayout Spacing="9">
+                <Label Text="03  |  FECHA DE TU CITA"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       CharacterSpacing="1"
+                       TextColor="#D4AF37"/>
+
+                <Border BackgroundColor="#1D1D1D"
+                        Stroke="#393226"
+                        StrokeThickness="1"
+                        Padding="12"
+                        StrokeShape="RoundRectangle 12">
+
+                    <DatePicker
+                        MinimumDate="{Binding FechaMinima}"
+                        Date="{Binding FechaSeleccionada}"
+                        TextColor="#F1F1F1"
+                        BackgroundColor="Transparent"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Horario -->
+            <VerticalStackLayout Spacing="9">
+                <Label Text="04  |  HORARIO"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       CharacterSpacing="1"
+                       TextColor="#D4AF37"/>
+
+                <Border BackgroundColor="#1D1D1D"
+                        Stroke="#393226"
+                        StrokeThickness="1"
+                        Padding="12"
+                        StrokeShape="RoundRectangle 12">
+
+                    <Picker Title="Seleccionar horario"
+                            TitleColor="#888888"
+                            TextColor="#F1F1F1"
+                            ItemsSource="{Binding Horarios}"
+                            SelectedItem="{Binding HorarioSeleccionado}"
+                            BackgroundColor="Transparent"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Resumen -->
+            <Border BackgroundColor="#211D14"
+                    Padding="20"
+                    Stroke="#B99A45"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 15">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="RESUMEN DE TU CITA"
+                           FontSize="15"
+                           FontAttributes="Bold"
+                           CharacterSpacing="1.5"
+                           TextColor="#D4AF37"/>
+
+                    <BoxView HeightRequest="1"
+                             Color="#514326"/>
+
+                    <Label Text="{Binding PrecioTexto}"
+                           FontSize="32"
+                           FontAttributes="Bold"
+                           TextColor="#F3D889"/>
+
+                    <Label Text="Precio del servicio seleccionado"
+                           TextColor="#A9A18F"
+                           FontSize="12"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <!-- Botón original -->
+            <Button Text="CONFIRMAR RESERVACIÓN"
+                    Command="{Binding AgendarComando}"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

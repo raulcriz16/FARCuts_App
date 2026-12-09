@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="FARCuts_App.Views.Perfil"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#151515"
+    Title="Perfil">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="22">
+
+            <Label
+                Text="MI PERFIL"
+                FontSize="27"
+                FontAttributes="Bold"
+                TextColor="#D4AF37"
+                HorizontalOptions="Center" />
+
+            <Frame
+                BackgroundColor="#242424"
+                BorderColor="#D4AF37"
+                CornerRadius="15"
+                Padding="20">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <Label
+                        Text="INFORMACIÓN DE LA CUENTA"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        TextColor="#D4AF37" />
+
+                    <Label
+                        Text="Nombre"
+                        TextColor="#AAAAAA" />
+
+                    <Label
+                        Text="{Binding Nombre}"
+                        FontSize="18"
+                        TextColor="White" />
+
+                    <BoxView
+                        HeightRequest="1"
+                        Color="#444444" />
+
+                    <Label
+                        Text="Correo electrónico"
+                        TextColor="#AAAAAA" />
+
+                    <Label
+                        Text="{Binding Correo}"
+                        FontSize="16"
+                        TextColor="White" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button
+                Text="CERRAR SESIÓN"
+                Command="{Binding CerrarSesionComando}"
+                BackgroundColor="#D4AF37"
+                TextColor="#151515"
+                FontAttributes="Bold"
+                CornerRadius="10"
+                HeightRequest="55" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

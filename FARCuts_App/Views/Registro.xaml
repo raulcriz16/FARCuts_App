@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="FARCuts_App.Views.Registro"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodels="clr-namespace:FARCuts_App.ViewModels"
+    x:DataType="viewmodels:RegistroModelo"
+    BackgroundColor="#101010"
+    Title="Crear cuenta">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30"
+            Spacing="15"
+            VerticalOptions="Center">
+
+            <Label
+                Text="FAR CUTS"
+                FontSize="34"
+                FontAttributes="Bold"
+                TextColor="#D4AF37"
+                HorizontalOptions="Center"/>
+
+            <Label
+                Text="Crear una cuenta"
+                FontSize="23"
+                TextColor="White"
+                HorizontalOptions="Center"/>
+
+            <Label
+                Text="Nombre completo"
+                TextColor="#E4C46A"
+                FontAttributes="Bold"/>
+
+            <Entry
+                Placeholder="Ingresa tu nombre"
+                PlaceholderColor="#888888"
+                TextColor="White"
+                ReturnType="Next"
+                BackgroundColor="#252525"
+                Text="{Binding Nombre}"/>
+
+            <Label
+                Text="Correo electrónico"
+                TextColor="#E4C46A"
+                FontAttributes="Bold"/>
+
+            <Entry
+                Placeholder="Ingresa tu correo"
+                PlaceholderColor="#888888"
+                TextColor="White"
+                Keyboard="Email"
+                IsSpellCheckEnabled="False"
+                IsTextPredictionEnabled="False"
+                ReturnType="Next"
+                BackgroundColor="#252525"
+                Text="{Binding Correo}"/>
+
+            <Label
+                Text="Contraseña"
+                TextColor="#E4C46A"
+                FontAttributes="Bold"/>
+
+            <Entry
+                Placeholder="Mínimo 6 caracteres"
+                PlaceholderColor="#888888"
+                TextColor="White"
+                IsPassword="True"
+                ReturnType="Next"
+                BackgroundColor="#252525"
+                Text="{Binding Contrasena}"/>
+
+            <Label
+                Text="Confirmar contraseña"
+                TextColor="#E4C46A"
+                FontAttributes="Bold"/>
+
+            <Entry
+                Placeholder="Repite tu contraseña"
+                PlaceholderColor="#888888"
+                TextColor="White"
+                IsPassword="True"
+                ReturnType="Done"
+                BackgroundColor="#252525"
+                Text="{Binding ConfirmarContrasena}"/>
+
+            <Button
+                Text="CREAR CUENTA"
+                BackgroundColor="#D4AF37"
+                TextColor="#101010"
+                FontAttributes="Bold"
+                CornerRadius="10"
+                HeightRequest="50"
+                Margin="0,10,0,0"
+                Command="{Binding RegistrarComando}"/>
+
+            <Button
+                Text="YA TENGO UNA CUENTA"
+                BackgroundColor="Transparent"
+                BorderColor="#D4AF37"
+                BorderWidth="1"
+                TextColor="#D4AF37"
+                CornerRadius="10"
+                HeightRequest="48"
+                Command="{Binding VolverLoginComando}"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

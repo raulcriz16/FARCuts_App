@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Application
+    x:Class="FARCuts_App.App"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converters="clr-namespace:FARCuts_App.Converters">
+
+    <Application.Resources>
+
+        <ResourceDictionary>
+
+            <!-- COLORES PRINCIPALES -->
+            <Color x:Key="Fondo">#101010</Color>
+            <Color x:Key="FondoTarjeta">#1D1D1D</Color>
+            <Color x:Key="FondoDorado">#211D14</Color>
+
+            <Color x:Key="Dorado">#D4AF37</Color>
+            <Color x:Key="DoradoClaro">#E4C46A</Color>
+            <Color x:Key="DoradoChampagne">#F3D889</Color>
+            <Color x:Key="DoradoOscuro">#B99A45</Color>
+
+            <Color x:Key="Blanco">#F1F1F1</Color>
+            <Color x:Key="Gris">#AAAAAA</Color>
+            <Color x:Key="GrisOscuro">#888888</Color>
+
+            <Color x:Key="Rojo">#B83E3E</Color>
+            <Color x:Key="Verde">#42B883</Color>
+
+            <Color x:Key="Borde">#393226</Color>
+            <Color x:Key="BordeDorado">#514326</Color>
+
+            <!-- CONVERTIDORES -->
+            <converters:EstadoConfirmadoConverter
+                x:Key="EstadoConfirmadoConverter"/>
+
+            <converters:EstadoPendienteConverter
+                x:Key="EstadoPendienteConverter"/>
+
+            <!-- ESTILO GENERAL DE PANTALLAS -->
+            <Style TargetType="ContentPage">
+                <Setter Property="BackgroundColor"
+                        Value="{StaticResource Fondo}"/>
+            </Style>
+
+            <!-- ETIQUETAS -->
+            <Style TargetType="Label">
+                <Setter Property="TextColor"
+                        Value="{StaticResource Blanco}"/>
+                <Setter Property="FontFamily"
+                        Value="OpenSansRegular"/>
+            </Style>
+
+            <!-- ENTRADAS DE TEXTO -->
+            <Style TargetType="Entry">
+                <Setter Property="TextColor"
+                        Value="{StaticResource Blanco}"/>
+                <Setter Property="PlaceholderColor"
+                        Value="{StaticResource Gris}"/>
+                <Setter Property="BackgroundColor"
+                        Value="{StaticResource FondoTarjeta}"/>
+            </Style>
+
+            <!-- BOTONES GENERALES -->
+            <Style TargetType="Button">
+                <Setter Property="BackgroundColor"
+                        Value="{StaticResource Dorado}"/>
+                <Setter Property="TextColor"
+                        Value="#151515"/>
+                <Setter Property="CornerRadius"
+                        Value="10"/>
+                <Setter Property="FontAttributes"
+                        Value="Bold"/>
+                <Setter Property="FontSize"
+                        Value="14"/>
+                <Setter Property="Padding"
+                        Value="15,12"/>
+            </Style>
+
+            <!-- SELECTORES -->
+            <Style TargetType="Picker">
+                <Setter Property="TextColor"
+                        Value="{StaticResource Blanco}"/>
+                <Setter Property="TitleColor"
+                        Value="{StaticResource Gris}"/>
+                <Setter Property="BackgroundColor"
+                        Value="{StaticResource FondoTarjeta}"/>
+            </Style>
+
+            <!-- SELECTOR DE FECHA -->
+            <Style TargetType="DatePicker">
+                <Setter Property="TextColor"
+                        Value="{StaticResource Blanco}"/>
+                <Setter Property="BackgroundColor"
+                        Value="{StaticResource FondoTarjeta}"/>
+            </Style>
+
+            <!-- BORDES DE TARJETAS -->
+            <Style TargetType="Border">
+                <Setter Property="Stroke"
+                        Value="{StaticResource Borde}"/>
+                <Setter Property="StrokeThickness"
+                        Value="1"/>
+            </Style>
+
+        </ResourceDictionary>
+
+    </Application.Resources>
+
+</Application>

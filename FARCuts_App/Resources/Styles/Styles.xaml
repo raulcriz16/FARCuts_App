@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Color x:Key="Fondo">#151515</Color>
+    <Color x:Key="FondoTarjeta">#242424</Color>
+    <Color x:Key="Dorado">#D4AF37</Color>
+    <Color x:Key="Blanco">#FFFFFF</Color>
+    <Color x:Key="Gris">#AAAAAA</Color>
+    <Color x:Key="Rojo">#E05252</Color>
+    <Color x:Key="Verde">#42B883</Color>
+
+    <Style TargetType="ContentPage">
+        <Setter Property="BackgroundColor"
+                Value="{StaticResource Fondo}" />
+    </Style>
+
+    <Style TargetType="Label">
+        <Setter Property="TextColor"
+                Value="{StaticResource Blanco}" />
+    </Style>
+
+    <Style TargetType="Entry">
+        <Setter Property="TextColor"
+                Value="{StaticResource Blanco}" />
+        <Setter Property="PlaceholderColor"
+                Value="{StaticResource Gris}" />
+        <Setter Property="BackgroundColor"
+                Value="{StaticResource FondoTarjeta}" />
+    </Style>
+
+    <Style TargetType="Button">
+        <Setter Property="BackgroundColor"
+                Value="{StaticResource Dorado}" />
+        <Setter Property="TextColor"
+                Value="#151515" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="Padding" Value="15,12" />
+    </Style>
+
+    <Style TargetType="Picker">
+        <Setter Property="TextColor"
+                Value="{StaticResource Blanco}" />
+        <Setter Property="TitleColor"
+                Value="{StaticResource Gris}" />
+        <Setter Property="BackgroundColor"
+                Value="{StaticResource FondoTarjeta}" />
+    </Style>
+
+    <Style TargetType="DatePicker">
+        <Setter Property="TextColor"
+                Value="{StaticResource Blanco}" />
+        <Setter Property="BackgroundColor"
+                Value="{StaticResource FondoTarjeta}" />
+    </Style>
+
+</ResourceDictionary>

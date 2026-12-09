@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="FARCuts_App.Views.InicioSesion"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodels="clr-namespace:FARCuts_App.ViewModels"
+    x:DataType="viewmodels:InicioSesionModelo"
+    BackgroundColor="#101010"
+    Title="Iniciar sesión">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30"
+            Spacing="18"
+            VerticalOptions="Center">
+
+            <Label
+                Text="FAR CUTS"
+                FontSize="36"
+                FontAttributes="Bold"
+                TextColor="#D4AF37"
+                HorizontalOptions="Center"/>
+
+            <Label
+                Text="Bienvenido de nuevo"
+                FontSize="22"
+                TextColor="White"
+                HorizontalOptions="Center"/>
+
+            <Label
+                Text="Inicia sesión para continuar"
+                FontSize="14"
+                TextColor="#AAAAAA"
+                HorizontalOptions="Center"/>
+
+            <Label
+                Text="Correo electrónico"
+                TextColor="#E4C46A"
+                FontAttributes="Bold"/>
+
+            <Entry
+                Placeholder="Ingresa tu correo"
+                PlaceholderColor="#888888"
+                TextColor="White"
+                Keyboard="Email"
+                IsSpellCheckEnabled="False"
+                IsTextPredictionEnabled="False"
+                ReturnType="Next"
+                BackgroundColor="#252525"
+                Text="{Binding Correo}"/>
+
+            <Label
+                Text="Contraseña"
+                TextColor="#E4C46A"
+                FontAttributes="Bold"/>
+
+            <Entry
+                Placeholder="Ingresa tu contraseña"
+                PlaceholderColor="#888888"
+                TextColor="White"
+                IsPassword="True"
+                IsSpellCheckEnabled="False"
+                IsTextPredictionEnabled="False"
+                ReturnType="Done"
+                BackgroundColor="#252525"
+                Text="{Binding Contrasena}"/>
+
+            <Button
+                Text="INICIAR SESIÓN"
+                BackgroundColor="#D4AF37"
+                TextColor="#101010"
+                FontAttributes="Bold"
+                CornerRadius="10"
+                HeightRequest="50"
+                Command="{Binding IniciarSesionComando}"/>
+
+            <Label
+                Text="¿No tienes una cuenta?"
+                TextColor="#AAAAAA"
+                HorizontalOptions="Center"
+                Margin="0,15,0,0"/>
+
+            <Button
+                Text="CREAR CUENTA"
+                BackgroundColor="Transparent"
+                BorderColor="#D4AF37"
+                BorderWidth="1"
+                TextColor="#D4AF37"
+                FontAttributes="Bold"
+                CornerRadius="10"
+                HeightRequest="48"
+                Command="{Binding IrRegistroComando}"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
